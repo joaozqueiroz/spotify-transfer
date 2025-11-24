@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 450px;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1DB954 0%, #191414 100%);
+      color: white;
+    }
+    h2 {
+      margin: 0 0 15px 0;
+      font-size: 18px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    #extractBtn {
+      background: #1DB954;
+      color: white;
+    }
+    #extractBtn:hover:not(:disabled) {
+      background: #1ed760;
+      transform: scale(1.02);
+    }
+    #searchYoutubeBtn {
+      background: #FF0000;
+      color: white;
+    }
+    #searchYoutubeBtn:hover:not(:disabled) {
+      background: #cc0000;
+      transform: scale(1.02);
+    }
+    #exportBtn, #exportLinksBtn {
+      background: white;
+      color: #191414;
+    }
+    #exportBtn:hover:not(:disabled), #exportLinksBtn:hover:not(:disabled) {
+      background: #f0f0f0;
+      transform: scale(1.02);
+    }
+    button:disabled {
+      background: #666 !important;
+      cursor: not-allowed;
+      transform: none !important;
+      opacity: 0.5;
+    }
+    #status {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.1);
+      font-size: 13px;
+      min-height: 60px;
+    }
+    #trackList {
+      max-height: 200px;
+      overflow-y: auto;
+      margin-top: 10px;
+      padding: 10px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 8px;
+      font-size: 12px;
+    }
+    .track {
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .track:last-child {
+      border-bottom: none;
+    }
+    .info {
+      margin-top: 10px;
+      font-size: 11px;
+      opacity: 0.8;
+      text-align: center;
+    }
+    .progress {
+      width: 100%;
+      height: 20px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .progress-bar {
+      height: 100%;
+      background: #1DB954;
+      transition: width 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>Spotify → YouTube</h2>
+  <button id="extractBtn">Extrair Playlist Atual</button>
+  <button id="searchYoutubeBtn" disabled>Buscar Links do YouTube</button>
+  <button id="exportBtn" disabled>Exportar Lista Simples</button>
+  <button id="exportLinksBtn" disabled>Exportar com Links do YouTube</button>
+  
+  <div id="progressContainer" style="display: none;">
+    <div class="progress">
+      <div class="progress-bar" id="progressBar">0%</div>
+    </div>
+  </div>
+  
+  <div id="status">Abra uma playlist no Spotify e clique em "Extrair"</div>
+  <div id="trackList"></div>
+  <div class="info">Use na página de uma playlist do Spotify</div>
+  <script src="popup.js"></script>
+</body>
+</html>

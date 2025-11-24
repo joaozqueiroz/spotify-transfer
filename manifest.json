@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Spotify to YouTube Playlist Transfer",
+  "version": "1.0",
+  "description": "Transfere playlists do Spotify para o YouTube",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://open.spotify.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "host_permissions": [
+    "https://open.spotify.com/*"
+  ]
+}
