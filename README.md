@@ -106,7 +106,7 @@ https://www.youtube.com/watch?v=yyyyy
 ...
 ```
 
-## 🛠️ Estrutura do Projeto
+## Estrutura do Projeto
 
 ### `manifest.json`
 Arquivo de configuração da extensão Chrome com permissões e metadados.
